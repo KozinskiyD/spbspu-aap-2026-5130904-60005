@@ -4,6 +4,7 @@
 #include <new>
 #include <limits>
 #include <fstream>
+#include <string>
 
 namespace kozinskiy {
 
@@ -134,48 +135,47 @@ namespace kozinskiy {
     size_t rows = 0;
     size_t cols = 0;
 
-    bool is_first = true;
+    if (!(input >> rows)) {
+      throw std::runtime_error("Error: invalid file content");
+    }
+    if (!(input >> cols)) {
+      throw std::runtime_error("Error: invalid file content");
+    }
 
-    while (true) {
-      if (!(input >> rows)) {
-        if (input.eof() && !is_first) {
-          break;
-        }
+    if (is_dynamic) {
+      if (cols != 0 && rows > max_sizet / cols) {
         throw std::runtime_error("Error: invalid file content");
       }
-      if (!(input >> cols)) {
+    } else {
+      if (cols != 0 && rows > max_elements / cols) {
         throw std::runtime_error("Error: invalid file content");
       }
+    }
 
-      if (is_dynamic) {
-        if (cols != 0 && rows > max_sizet / cols) {
-          throw std::runtime_error("Error: invalid file content");
-        }
-      } else {
-        if (cols != 0 && rows > max_elements / cols) {
-          throw std::runtime_error("Error: invalid file content");
-        }
-      }
+    if (rows * cols == 0 && rows != cols) {
+      throw std::runtime_error("Error: invalid file content");
+    }
 
-      if (rows * cols == 0 && rows != cols) {
-        throw std::runtime_error("Error: invalid file content");
-      }
-
-      if (is_dynamic) {
-        int* const matrix = new int[rows * cols]();
-        try {
-          processSingleMatrix(input, out, matrix, rows, cols);
-        } catch (...) {
-          delete[] matrix;
-          throw;
-        }
+    if (is_dynamic) {
+      int* const matrix = new int[rows * cols]();
+      try {
+        processSingleMatrix(input, out, matrix, rows, cols);
+      } catch (...) {
         delete[] matrix;
-      } else {
-        int stack_matrix[max_elements];
-        processSingleMatrix(input, out, stack_matrix, rows, cols);
+        throw;
       }
+      delete[] matrix;
+    } else {
+      int stack_matrix[max_elements];
+      processSingleMatrix(input, out, stack_matrix, rows, cols);
+    }
 
-      is_first = false;
+    std::string extra_data;
+    if (input >> extra_data) {
+      throw std::runtime_error("Error: invalid file content");
+    }
+    if (!input.eof()) {
+      throw std::runtime_error("Error: invalid file content");
     }
   }
 
