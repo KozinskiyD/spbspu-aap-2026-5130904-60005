@@ -6,7 +6,7 @@
 
 namespace kozinskiy
 {
-  class ShapeError: public std::exception
+  class ShapeError : public std::exception
   {
   public:
     explicit ShapeError(const char* message) noexcept:

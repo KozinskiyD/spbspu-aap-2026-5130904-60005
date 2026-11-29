@@ -5,7 +5,7 @@
 
 namespace kozinskiy
 {
-  class Complexquad: public Shape
+  class Complexquad : public Shape
   {
   public:
     Complexquad(point_t a, point_t b, point_t c, point_t d);
