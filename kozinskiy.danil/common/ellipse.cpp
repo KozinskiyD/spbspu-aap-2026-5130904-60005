@@ -3,12 +3,12 @@
 
 namespace kozinskiy
 {
-  Ellipse::Ellipse(point_t center, double radiusX, double radiusY):
+  Ellipse::Ellipse(point_t center, double radius_x, double radius_y):
     center_(center),
-    radiusX_(radiusX),
-    radiusY_(radiusY)
+    radius_x_(radius_x),
+    radius_y_(radius_y)
   {
-    if (!(std::isfinite(radiusX) && radiusX > 0 && std::isfinite(radiusY) && radiusY > 0))
+    if (!(std::isfinite(radius_x) && radius_x > 0 && std::isfinite(radius_y) && radius_y > 0))
     {
       throw ShapeError("Invalid ellipse dimensions");
     }
@@ -16,12 +16,12 @@ namespace kozinskiy
 
   double Ellipse::getArea() const
   {
-    return std::acos(-1.0) * radiusX_ * radiusY_;
+    return std::acos(-1.0) * radius_x_ * radius_y_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {2 * radiusX_, 2 * radiusY_, center_};
+    return {2 * radius_x_, 2 * radius_y_, center_};
   }
 
   void Ellipse::move(point_t position)
@@ -41,7 +41,7 @@ namespace kozinskiy
     {
       throw ShapeError("Scale factor must be finite and positive");
     }
-    radiusX_ *= factor;
-    radiusY_ *= factor;
+    radius_x_ *= factor;
+    radius_y_ *= factor;
   }
 }

@@ -1,10 +1,10 @@
 #include "shapes/complexquad.hpp"
 #include "shapes/ellipse.hpp"
 #include "shapes/rectangle.hpp"
-#include <iostream>
 #include <cmath>
 #include <cstddef>
 #include <exception>
+#include <iostream>
 
 namespace kozinskiy
 {
@@ -50,12 +50,12 @@ namespace kozinskiy
     double right = first.pos.x;
     double bottom = first.pos.y;
     double top = first.pos.y;
-    double totalArea = 0;
+    double total_area = 0;
     for (std::size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
-      totalArea += area;
+      total_area += area;
       left = std::fmin(left, frame.pos.x - frame.width / 2);
       right = std::fmax(right, frame.pos.x + frame.width / 2);
       bottom = std::fmin(bottom, frame.pos.y - frame.height / 2);
@@ -63,7 +63,7 @@ namespace kozinskiy
       std::cout << "Shape " << i + 1 << " area=" << area << " ";
       printFrame(frame);
     }
-    std::cout << "Total area=" << totalArea << "\nOverall frame ";
+    std::cout << "Total area=" << total_area << "\nOverall frame ";
     printFrame({right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}});
   }
 }
