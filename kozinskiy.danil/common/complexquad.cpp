@@ -69,7 +69,7 @@ namespace kozinskiy
     double right = left;
     double bottom = vertices_[0].y;
     double top = bottom;
-    for (const point_t vertex : vertices_)
+    for (point_t vertex : vertices_)
     {
       left = std::fmin(left, vertex.x);
       right = std::fmax(right, vertex.x);
