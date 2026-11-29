@@ -1,6 +1,6 @@
-#include "shapes/complexquad.hpp"
-#include "shapes/ellipse.hpp"
-#include "shapes/rectangle.hpp"
+#include "../common/shapes/complexquad.hpp"
+#include "../common/shapes/ellipse.hpp"
+#include "../common/shapes/rectangle.hpp"
 #include <cmath>
 #include <cstddef>
 #include <exception>
@@ -31,9 +31,9 @@ namespace kozinskiy
       const point_t before = shape.getFrameRect().pos;
       shape.scale(factor);
       const point_t after = shape.getFrameRect().pos;
-      const double targetX = origin.x + factor * (before.x - origin.x);
-      const double targetY = origin.y + factor * (before.y - origin.y);
-      shape.move(targetX - after.x, targetY - after.y);
+      const double target_x = origin.x + factor * (before.x - origin.x);
+      const double target_y = origin.y + factor * (before.y - origin.y);
+      shape.move(target_x - after.x, target_y - after.y);
     }
   }
 
@@ -85,7 +85,8 @@ int main()
   {
     Rectangle rectangle({1, 2}, 4, 2);
     Ellipse ellipse({-2, 1}, 3, 1);
-    Complexquad quad({0, 0}, {6, 6}, {0, 6}, {3, 0});
+    constexpr double extent = 6.0;
+    Complexquad quad({0, 0}, {extent, extent}, {0, extent}, {3, 0});
     Shape* shapes[] = {&rectangle, &ellipse, &quad};
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
     std::cout << "Before scaling (Rectangle, Ellipse, Complexquad)\n";

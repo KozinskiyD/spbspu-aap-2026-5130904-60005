@@ -1,11 +1,11 @@
-#ifndef KOZINSKIY_RECTANGLE_HPP
-#define KOZINSKIY_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace kozinskiy
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(point_t center, double width, double height);

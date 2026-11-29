@@ -1,12 +1,12 @@
-#ifndef KOZINSKIY_SHAPE_HPP
-#define KOZINSKIY_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 #include <exception>
 
 namespace kozinskiy
 {
-  class ShapeError : public std::exception
+  class ShapeError: public std::exception
   {
   public:
     explicit ShapeError(const char* message) noexcept:

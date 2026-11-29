@@ -1,5 +1,5 @@
-#ifndef KOZINSKIY_BASE_TYPES_HPP
-#define KOZINSKIY_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 
 namespace kozinskiy
 {

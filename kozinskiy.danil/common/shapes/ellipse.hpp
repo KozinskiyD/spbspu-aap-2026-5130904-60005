@@ -1,14 +1,14 @@
-#ifndef KOZINSKIY_ELLIPSE_HPP
-#define KOZINSKIY_ELLIPSE_HPP
+#ifndef ELLIPSE_HPP
+#define ELLIPSE_HPP
 
 #include "shape.hpp"
 
 namespace kozinskiy
 {
-  class Ellipse : public Shape
+  class Ellipse: public Shape
   {
   public:
-    Ellipse(point_t center, double radiusX, double radiusY);
+    Ellipse(point_t center, double radius_x, double radius_y);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
@@ -17,8 +17,8 @@ namespace kozinskiy
 
   private:
     point_t center_;
-    double radiusX_;
-    double radiusY_;
+    double radius_x_;
+    double radius_y_;
   };
 }
 
