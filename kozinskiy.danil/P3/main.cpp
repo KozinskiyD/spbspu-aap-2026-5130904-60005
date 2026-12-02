@@ -228,6 +228,5 @@ int main(int argc, char** argv)
     std::cerr << "Error: " << e.what();
     return invalid_file_ec;
   }
-
   return good_ec;
 }
