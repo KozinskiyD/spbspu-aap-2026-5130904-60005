@@ -169,7 +169,7 @@ namespace kozinskiy {
       processSingleMatrix(input, out, stack_matrix, rows, cols);
     }
 
-    char extra_data;
+    char extra_data = 0;
     if (input >> extra_data) {
       throw std::runtime_error("Error: invalid file content");
     }
@@ -199,7 +199,7 @@ int main(int argc, char** argv)
     return invalid_argument_ec;
   }
 
-  bool is_dynamic = (mode == dynamic_mode);
+  const bool is_dynamic = (mode == dynamic_mode);
 
   std::ifstream in_file(argv[2]);
   if (!in_file) {
@@ -228,5 +228,6 @@ int main(int argc, char** argv)
     std::cerr << "Error: " << e.what();
     return invalid_file_ec;
   }
+
   return good_ec;
 }
