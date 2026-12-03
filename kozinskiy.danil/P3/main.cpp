@@ -119,6 +119,11 @@ namespace kozinskiy {
         throw std::runtime_error("Error: invalid file content");
       }
     }
+
+    char extra_data = 0;
+    if (input >> extra_data) {
+      throw std::runtime_error("Error: invalid file content");
+    }
   }
 
   void processSingleMatrix(std::istream& input, std::ostream& out, int* matrix, size_t rows, size_t cols)
@@ -167,14 +172,6 @@ namespace kozinskiy {
     } else {
       int stack_matrix[max_elements];
       processSingleMatrix(input, out, stack_matrix, rows, cols);
-    }
-
-    char extra_data = 0;
-    if (input >> extra_data) {
-      throw std::runtime_error("Error: invalid file content");
-    }
-    if (!input.eof()) {
-      throw std::runtime_error("Error: invalid file content");
     }
   }
 
