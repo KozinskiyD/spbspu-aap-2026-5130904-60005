@@ -3,8 +3,8 @@
 #include <shapes/ellipse.hpp>
 #include <shapes/rectangle.hpp>
 #include <algorithm>
-#include <cctype>
 #include <cmath>
+#include <cctype>
 #include <exception>
 #include <iostream>
 
