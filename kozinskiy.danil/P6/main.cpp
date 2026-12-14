@@ -1,7 +1,7 @@
 #include "../common/shapes/composite-shape.hpp"
-#include <../common/shapes/complexquad.hpp>
-#include <../common/shapes/ellipse.hpp>
-#include <../common/shapes/rectangle.hpp>
+#include "../common/shapes/complexquad.hpp"
+#include "../common/shapes/ellipse.hpp"
+#include "../common/shapes/rectangle.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cctype>

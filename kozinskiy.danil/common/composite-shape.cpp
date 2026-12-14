@@ -78,7 +78,7 @@ namespace kozinskiy
     }
 
     std::unique_ptr< Shape > copy(shape.clone());
-    Shape** expanded = new Shape*[size_ + 1];
+    Shape** const expanded = new Shape*[size_ + 1];
     for (std::size_t i = 0; i < index; ++i)
     {
       expanded[i] = shapes_[i];
