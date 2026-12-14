@@ -1,4 +1,4 @@
-#include "composite-shape.hpp"
+#include "shapes/composite-shape.hpp"
 #include <limits>
 #include <memory>
 #include <stdexcept>
