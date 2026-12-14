@@ -1,7 +1,7 @@
-#include "shapes/composite-shape.hpp"
-#include <shapes/complexquad.hpp>
-#include <shapes/ellipse.hpp>
-#include <shapes/rectangle.hpp>
+#include "../common/shapes/composite-shape.hpp"
+#include <../common/shapes/complexquad.hpp>
+#include <../common/shapes/ellipse.hpp>
+#include <../common/shapes/rectangle.hpp>
 #include <algorithm>
 #include <cmath>
 #include <cctype>
@@ -100,7 +100,8 @@ int main()
     CompositeShape shapes;
     shapes.append(Rectangle({1, 2}, 4, 2));
     shapes.append(Ellipse({-2, 1}, 3, 1));
-    shapes.append(Complexquad({0, 0}, {6, 6}, {0, 6}, {3, 0}));
+    constexpr double extent = 6.0;
+    shapes.append(Complexquad({0, 0}, {extent, extent}, {0, extent}, {3, 0}));
 
     std::cout << "Before scaling (Rectangle, Ellipse, Complexquad)\n";
     printShapes(shapes);
