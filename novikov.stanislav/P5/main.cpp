@@ -97,6 +97,7 @@ void novikov::deleteShapes(Shape* const* shapes, std::size_t count)
 
 int main()
 {
+  constexpr int ERROR_EXIT_CODE = 1;
   const std::size_t count = 3;
   novikov::Shape* shapes[count] = {};
 
@@ -120,7 +121,7 @@ int main()
   {
     std::cerr << error.what() << '\n';
     novikov::deleteShapes(shapes, count);
-    return 1;
+    return ERROR_EXIT_CODE;
   }
 
   std::cout << "Before scaling:\n";
@@ -134,7 +135,7 @@ int main()
   {
     std::cerr << "Invalid scaling parameters\n";
     novikov::deleteShapes(shapes, count);
-    return 1;
+    return ERROR_EXIT_CODE;
   }
 
   try
@@ -147,7 +148,7 @@ int main()
   {
     std::cerr << error.what() << '\n';
     novikov::deleteShapes(shapes, count);
-    return 1;
+    return ERROR_EXIT_CODE;
   }
 
   novikov::deleteShapes(shapes, count);
