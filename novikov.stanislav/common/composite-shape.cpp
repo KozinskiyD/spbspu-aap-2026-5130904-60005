@@ -1,7 +1,6 @@
 #include "shapes/composite-shape.hpp"
 
 #include <stdexcept>
-#include <utility>
 
 novikov::CompositeShape::CompositeShape():
   shapes_(nullptr),
@@ -9,24 +8,32 @@ novikov::CompositeShape::CompositeShape():
 {}
 
 novikov::CompositeShape::CompositeShape(const CompositeShape& other):
-  shapes_(std::make_unique< std::unique_ptr< Shape >[] >(other.size_)),
-  size_(other.size_)
+  CompositeShape()
 {
-  for (std::size_t i = 0; i < size_; ++i)
+  shapes_ = new Shape*[other.size_];
+  for (; size_ < other.size_; ++size_)
   {
-    shapes_[i] = other.shapes_[i]->clone();
+    shapes_[size_] = other.shapes_[size_]->clone();
   }
 }
 
 novikov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
-  shapes_(std::move(other.shapes_)),
-  size_(std::exchange(other.size_, 0))
-{}
+  shapes_(other.shapes_),
+  size_(other.size_)
+{
+  other.shapes_ = nullptr;
+  other.size_ = 0;
+}
+
+novikov::CompositeShape::~CompositeShape()
+{
+  clear();
+}
 
 novikov::CompositeShape& novikov::CompositeShape::operator=(const CompositeShape& other)
 {
   CompositeShape copy(other);
-  *this = std::move(copy);
+  *this = static_cast< CompositeShape&& >(copy);
   return *this;
 }
 
@@ -34,8 +41,11 @@ novikov::CompositeShape& novikov::CompositeShape::operator=(CompositeShape&& oth
 {
   if (this != &other)
   {
-    shapes_ = std::move(other.shapes_);
-    size_ = std::exchange(other.size_, 0);
+    clear();
+    shapes_ = other.shapes_;
+    size_ = other.size_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
   }
   return *this;
 }
@@ -128,9 +138,9 @@ void novikov::CompositeShape::scale(double coefficient)
   }
 }
 
-std::unique_ptr< novikov::Shape > novikov::CompositeShape::clone() const
+novikov::Shape* novikov::CompositeShape::clone() const
 {
-  return std::make_unique< CompositeShape >(*this);
+  return new CompositeShape(*this);
 }
 
 void novikov::CompositeShape::preappend(const Shape& shape)
@@ -150,18 +160,27 @@ void novikov::CompositeShape::add(std::size_t index, const Shape& shape)
     throw std::out_of_range("Invalid shape index");
   }
 
-  std::unique_ptr< Shape > copy = shape.clone();
-  ShapeArray new_shapes = std::make_unique< std::unique_ptr< Shape >[] >(size_ + 1);
+  Shape** new_shapes = new Shape*[size_ + 1];
+  try
+  {
+    new_shapes[index] = shape.clone();
+  }
+  catch (...)
+  {
+    delete[] new_shapes;
+    throw;
+  }
+
   for (std::size_t i = 0; i < index; ++i)
   {
-    new_shapes[i] = std::move(shapes_[i]);
+    new_shapes[i] = shapes_[i];
   }
-  new_shapes[index] = std::move(copy);
   for (std::size_t i = index; i < size_; ++i)
   {
-    new_shapes[i + 1] = std::move(shapes_[i]);
+    new_shapes[i + 1] = shapes_[i];
   }
-  shapes_ = std::move(new_shapes);
+  delete[] shapes_;
+  shapes_ = new_shapes;
   ++size_;
 }
 
@@ -220,16 +239,18 @@ void novikov::CompositeShape::remove(std::size_t index)
     throw std::out_of_range("Invalid shape index");
   }
 
-  ShapeArray new_shapes = std::make_unique< std::unique_ptr< Shape >[] >(size_ - 1);
+  Shape** new_shapes = new Shape*[size_ - 1];
   for (std::size_t i = 0; i < index; ++i)
   {
-    new_shapes[i] = std::move(shapes_[i]);
+    new_shapes[i] = shapes_[i];
   }
   for (std::size_t i = index + 1; i < size_; ++i)
   {
-    new_shapes[i - 1] = std::move(shapes_[i]);
+    new_shapes[i - 1] = shapes_[i];
   }
-  shapes_ = std::move(new_shapes);
+  delete shapes_[index];
+  delete[] shapes_;
+  shapes_ = new_shapes;
   --size_;
 }
 
@@ -245,7 +266,12 @@ void novikov::CompositeShape::dropLast()
 
 void novikov::CompositeShape::clear() noexcept
 {
-  shapes_.reset();
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    delete shapes_[i];
+  }
+  delete[] shapes_;
+  shapes_ = nullptr;
   size_ = 0;
 }
 
