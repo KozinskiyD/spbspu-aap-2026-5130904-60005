@@ -1,7 +1,6 @@
 #include "shapes/polygon.hpp"
 
 #include <cmath>
-#include <memory>
 #include <stdexcept>
 
 novikov::Polygon::Polygon(const Polygon& other):
@@ -166,7 +165,7 @@ void novikov::Polygon::scale(double coefficient)
   }
 }
 
-std::unique_ptr< novikov::Shape > novikov::Polygon::clone() const
+novikov::Shape* novikov::Polygon::clone() const
 {
-  return std::make_unique< Polygon >(*this);
+  return new Polygon(*this);
 }
