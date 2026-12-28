@@ -95,7 +95,7 @@ int main()
     std::cin >> p.x >> p.y >> k;
     if (!std::cin || k <= 0)
     {
-      std::cout << "Invalid input\n";
+      std::cerr << "Invalid input\n";
       return bad_ex;
     }
     scale(figures, count, p, k);
