@@ -1,7 +1,6 @@
 #include "shapes/triangle.hpp"
 
 #include <cmath>
-#include <memory>
 #include <stdexcept>
 
 novikov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
@@ -114,7 +113,7 @@ void novikov::Triangle::scale(double coefficient)
   c_.y = center.y + (c_.y - center.y) * coefficient;
 }
 
-std::unique_ptr< novikov::Shape > novikov::Triangle::clone() const
+novikov::Shape* novikov::Triangle::clone() const
 {
-  return std::make_unique< Triangle >(*this);
+  return new Triangle(*this);
 }
