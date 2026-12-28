@@ -160,7 +160,7 @@ void novikov::CompositeShape::add(std::size_t index, const Shape& shape)
     throw std::out_of_range("Invalid shape index");
   }
 
-  Shape** new_shapes = new Shape*[size_ + 1];
+  Shape** const new_shapes = new Shape*[size_ + 1];
   try
   {
     new_shapes[index] = shape.clone();
@@ -239,7 +239,7 @@ void novikov::CompositeShape::remove(std::size_t index)
     throw std::out_of_range("Invalid shape index");
   }
 
-  Shape** new_shapes = new Shape*[size_ - 1];
+  Shape** const new_shapes = new Shape*[size_ - 1];
   for (std::size_t i = 0; i < index; ++i)
   {
     new_shapes[i] = shapes_[i];
