@@ -164,3 +164,8 @@ void novikov::Polygon::scale(double coefficient)
     vertices_[i].y = center.y + coefficient * (vertices_[i].y - center.y);
   }
 }
+
+novikov::Shape* novikov::Polygon::clone() const
+{
+  return new Polygon(*this);
+}

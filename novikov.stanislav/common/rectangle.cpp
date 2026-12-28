@@ -43,3 +43,8 @@ void novikov::Rectangle::scale(double coefficient)
   width_ *= coefficient;
   height_ *= coefficient;
 }
+
+novikov::Shape* novikov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
