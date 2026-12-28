@@ -1,8 +1,8 @@
-#include <shapes/base-types.hpp>
-#include <shapes/concave.hpp>
-#include <shapes/rectangle.hpp>
-#include <shapes/rubber.hpp>
-#include <shapes/shape.hpp>
+#include "../common/shapes/base-types.hpp"
+#include "../common/shapes/concave.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/rubber.hpp"
+#include "../common/shapes/shape.hpp"
 #include <iostream>
 #include <stdexcept>
 
