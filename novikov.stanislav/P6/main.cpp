@@ -1,7 +1,6 @@
 #include <cstddef>
 #include <exception>
 #include <iostream>
-#include <utility>
 
 #include "../common/shapes/composite-shape.hpp"
 #include "../common/shapes/polygon.hpp"
@@ -46,6 +45,7 @@ void novikov::printShapes(const CompositeShape& composite)
 
 int main()
 {
+  constexpr int ERROR_EXIT_CODE = 1;
   novikov::CompositeShape assembled;
 
   try
@@ -69,10 +69,10 @@ int main()
   catch (const std::exception& error)
   {
     std::cerr << error.what() << '\n';
-    return 1;
+    return ERROR_EXIT_CODE;
   }
 
-  novikov::CompositeShape composite(std::move(assembled));
+  novikov::CompositeShape composite(static_cast< novikov::CompositeShape&& >(assembled));
 
   std::cout << "Before scaling:\n";
   novikov::printShapes(composite);
@@ -84,7 +84,7 @@ int main()
   if (!(std::cin >> pivot.x >> pivot.y >> coefficient) || (coefficient <= 0.0))
   {
     std::cerr << "Invalid scaling parameters\n";
-    return 1;
+    return ERROR_EXIT_CODE;
   }
 
   try
@@ -96,7 +96,7 @@ int main()
   catch (const std::exception& error)
   {
     std::cerr << error.what() << '\n';
-    return 1;
+    return ERROR_EXIT_CODE;
   }
 
   return 0;
