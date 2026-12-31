@@ -86,13 +86,14 @@ namespace kozinskiy
 int main()
 {
   using namespace kozinskiy;
+  constexpr int errorCode = 1;
   point_t pivot{};
   double factor = 0;
   std::cout << "Enter x y factor:\n";
   if (!readNumber(std::cin, pivot.x) || !readNumber(std::cin, pivot.y) || !readNumber(std::cin, factor) || factor <= 0)
   {
     std::cerr << "Expected two coordinates and a positive scale factor\n";
-    return 1;
+    return errorCode;
   }
 
   try
@@ -112,6 +113,6 @@ int main()
   catch (const std::exception& error)
   {
     std::cerr << error.what() << '\n';
-    return 1;
+    return errorCode;
   }
 }

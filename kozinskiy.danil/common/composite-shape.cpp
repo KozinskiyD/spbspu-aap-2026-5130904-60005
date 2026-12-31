@@ -18,10 +18,13 @@ namespace kozinskiy
     {
       return;
     }
-    shapes_ = new Shape*[other.size_];
-    for (; size_ < other.size_; ++size_)
+    shapes_ = new Shape* [other.size_]
     {
-      shapes_[size_] = other.get(size_).clone();
+    };
+    size_ = other.size_;
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      shapes_[i] = other.get(i).clone();
     }
   }
 
